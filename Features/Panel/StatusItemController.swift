@@ -36,6 +36,45 @@ import SwiftUI
         button.target = self
         button.action = #selector(togglePanel)
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
+        observeState()
+    }
+
+    /// Keeps the status item in step with the headset.
+    ///
+    /// The item shows the battery level next to its symbol while a headset is
+    /// connected, so the level is readable without opening the panel.
+    private func observeState() {
+        withObservationTracking {
+            let state = uiState
+            _ = state.connected
+            _ = state.batteryLevel
+        } onChange: {
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                updateButton()
+                observeState()
+            }
+        }
+    }
+
+    private func updateButton() {
+        guard let button = statusItem.button else { return }
+        let state = uiState
+        guard state.connected, state.batteryLevel >= 0 else {
+            button.title = ""
+            button.imagePosition = .imageOnly
+            return
+        }
+        button.title = "\(state.batteryLevel)%"
+        button.imagePosition = .imageLeading
+    }
+
+    /// The state of the headset, wherever it lives in the app's state.
+    private var uiState: HeadphonesUIState {
+        switch store.state.mainScreen {
+            case let .connected(state): state.uiState
+            case let .disconnected(state): state.uiState
+        }
     }
 
     private func configurePopover() {

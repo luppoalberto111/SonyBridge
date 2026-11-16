@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 // MARK: - AppTheme
@@ -128,11 +129,18 @@ struct CardSurface: ViewModifier {
     }
 
     private var border: Color {
+        // Someone who cannot see a hairline at a tenth of an opacity needs a
+        // stronger one, so the outlines that separate one card from the next
+        // are the ones that answer.
+        let raised = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
         switch cardStyle {
             case .opaque:
-                AppTheme.separator
+                return AppTheme.separator
             case .glass:
-                glassColor(dark: Color.white.opacity(0.11), light: Color.black.opacity(0.09))
+                return glassColor(
+                    dark: Color.white.opacity(raised ? 0.28 : 0.11),
+                    light: Color.black.opacity(raised ? 0.24 : 0.09)
+                )
         }
     }
 
