@@ -18,9 +18,39 @@ import SwiftUI
             || environment["XCODE_RUNNING_FOR_PLAYGROUNDS"] == "1"
     }
 
+    /// The window's connect button.
+    ///
+    /// It follows the connection: it connects a headset when there is none and
+    /// disconnects the one that is there.
+    @ViewBuilder
+    private var connectionButton: some View {
+        switch store.state.mainScreen {
+            case .disconnected:
+                Button {
+                    store.send(.mainScreen(.disconnected(.connectButtonTapped)))
+                } label: {
+                    Label("DisconnectedView.connect", systemImage: "wave.3.right")
+                }
+                .help("DisconnectedView.connect")
+            case .connected:
+                Button {
+                    store.send(.mainScreen(.connected(.disconnectButtonTapped)))
+                } label: {
+                    Label("Disconnect", systemImage: "power")
+                }
+                .help("Disconnect")
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             MainScreenView(store: store.scope(state: \.mainScreen, action: \.mainScreen))
+                .navigationTitle("SonyBridge")
+                .toolbar {
+                    ToolbarItem(placement: .primaryAction) {
+                        connectionButton
+                    }
+                }
                 .task {
                     if !isRunningInPreview {
                         store.send(.launchAtLogin(.task))
@@ -59,7 +89,6 @@ import SwiftUI
                     ))
                 }
         }
-        .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)
         .defaultSize(width: 440, height: 640)
         .defaultPosition(.center)

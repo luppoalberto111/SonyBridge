@@ -29,7 +29,8 @@ out on connect. SonyBridge adds full **second-generation ("v2") protocol** suppo
 - 🔄 **Live button sync** — changes made on the headset reflect in the app
 - 🔌 **Auto-connect** to your already-paired Sony headset
 - 🧬 **Dual-protocol** — auto-detects and speaks either protocol generation
-- 🌑 **Modern UI** — dark, minimal SwiftUI interface shaped after Sony's own app
+- 🪟 **Menu bar panel** — a native status item panel with every feature in it: noise control, ambient level, focus on voice, equalizer, DSEE, settings and device details
+- 🪟 **Native macOS UI** — system materials, semantic colors that follow the appearance and the accent color, and the controls macOS itself ships with
 
 ## 🎧 Supported headphones
 

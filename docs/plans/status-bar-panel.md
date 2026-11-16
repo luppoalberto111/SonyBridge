@@ -1,6 +1,6 @@
 # SonyBridge — Status Bar Panel & Native macOS UI Plan
 
-**Status:** proposed, awaiting approval
+**Status:** phases 0-5 done, phases 6-7 left
 **Scope:** the macOS menu bar (status item) becomes the primary surface, built as a native
 macOS panel in the Vorssaint design language. The app collapses from two processes into one.
 
@@ -260,7 +260,30 @@ Assets.xcassets/Theme/*.colorset   (replaced by semantic colors)
 
 ---
 
-## 9. Definition of done
+## 9. What the first four phases turned out to be
+
+The plan is the map; the work changed a few details along the way.
+
+- **The panel is an `NSPopover`, not an `NSPanel`.** A popover closes on an outside click,
+  anchors itself to the status item and, on macOS 26, is Liquid Glass on its own. The app
+  only has to host a SwiftUI view in it and let AppKit do the rest.
+- **No `HeadphonesSessionFeature` was needed.** The panel is a view over the *existing*
+  store: `StatusPanelView` takes `StoreOf<AppFeature>` and scopes into
+  `mainScreen.connected.ambient`, `…equalizer`, `…dsee` and `…settings`. The window and the
+  panel therefore share the connection, the polling and the shared `HeadphonesUIState`
+  without moving a single effect out of `ConnectedReducer`.
+- **The noise mode is a popup button in the panel.** `NSSegmentedControl` needs about 380pt
+  for "Noise Canceling | Ambient Sound | Off"; the panel is 360pt wide. The window keeps the
+  segmented control, the panel uses `Picker(.menu)` - the same localization, no new strings.
+- **The cards are translucent on the panel.** `cardSurface()` reads a `cardStyle` from the
+  environment: an opaque system card in the window, a translucent card on the glass panel.
+- **The panel follows its content.** The hosting controller uses `sizingOptions`, so the
+  panel is as tall as the section it shows.
+- **Re-recording snapshots** needs the app to be unsandboxed, because the test host cannot
+  write into the repository:
+  `xcodebuild test … CODE_SIGN_ENTITLEMENTS=""` (with the references deleted first).
+
+## 10. Definition of done
 
 - Clicking the status item opens a native, translucent panel that contains **every** feature
   of the app: connect, noise control, ambient level, focus on voice, equalizer (presets +

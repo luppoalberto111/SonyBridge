@@ -30,7 +30,8 @@ struct StatusPanelView: View {
                     ) {
                         ConnectedPanelView(
                             store: store,
-                            selectedTab: rootStore.state.panel.selectedTab
+                            selectedTab: rootStore.state.panel.selectedTab,
+                            rootStore: rootStore
                         ) { tab in
                             rootStore.send(.panel(.tabSelected(tab)))
                         }
@@ -49,6 +50,7 @@ struct StatusPanelView: View {
 struct ConnectedPanelView: View {
     let store: StoreOf<ConnectedReducer>
     let selectedTab: PanelTab
+    let rootStore: StoreOf<AppFeature>
     let onSelectTab: (PanelTab) -> Void
 
     var body: some View {
@@ -63,7 +65,29 @@ struct ConnectedPanelView: View {
             .padding(.bottom, 8)
             Divider().overlay(AppTheme.separator)
             content
+            footer
         }
+    }
+
+    private var footer: some View {
+        HStack(spacing: 8) {
+            PanelFooterButton(
+                title: "PanelTab.window.title",
+                systemImage: "macwindow"
+            ) {
+                rootStore.send(.openMainWindowRequested)
+            }
+            Spacer(minLength: 0)
+            PanelFooterButton(
+                title: "PanelTab.quit.title",
+                systemImage: "power"
+            ) {
+                NSApp.terminate(nil)
+            }
+        }
+        .padding(.horizontal, PanelMetrics.padding)
+        .padding(.top, 8)
+        .padding(.bottom, PanelMetrics.padding)
     }
 
     private var content: some View {
@@ -97,7 +121,14 @@ struct ConnectedPanelView: View {
                             )
                         }
                     case .settings:
-                        SettingsView(store: store.scope(state: \.settings, action: \.settings))
+                        VStack(spacing: 8) {
+                            SettingsView(store: store.scope(state: \.settings, action: \.settings))
+                            AppSettingsCard(
+                                isMenuBarOnly: rootStore.state.menuBarOnly
+                            ) { enabled in
+                                rootStore.send(.menuBarOnlyChanged(enabled))
+                            }
+                        }
                     case .device:
                         DevicePanelView(model: store.uiState.aboutModel)
                 }
@@ -314,6 +345,55 @@ struct UnsupportedPanelNotice: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 18)
         .padding(.horizontal, 12)
+        .cardSurface()
+    }
+}
+
+// MARK: - PanelFooterButton
+
+/// A small button in the panel's footer.
+struct PanelFooterButton: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .font(.system(size: 11, weight: .medium))
+                .labelStyle(.titleAndIcon)
+                .lineLimit(1)
+                .foregroundStyle(AppTheme.secondaryText)
+                .padding(.horizontal, 8)
+                .frame(minHeight: 24)
+                .background(
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(Color.primary.opacity(0.06))
+                )
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+// MARK: - AppSettingsCard
+
+/// The app's own settings, next to the headset's.
+struct AppSettingsCard: View {
+    let isMenuBarOnly: Bool
+    let onMenuBarOnlyChanged: (Bool) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            sectionTitle("PanelTab.app.title")
+            ToggleRow(
+                title: "AppSettings.menuBarOnly.title",
+                subtitle: "AppSettings.menuBarOnly.subtitle",
+                isOn: isMenuBarOnly
+            ) { onMenuBarOnlyChanged($0) }
+        }
+        .padding(AppSpacing.cardPadding)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .cardSurface()
     }
 }

@@ -14,6 +14,14 @@ import ComposableArchitecture
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItemController = StatusItemController(store: store)
+
+        // The app can live in the menu bar only, without a Dock icon and
+        // without a window until it is asked for.
+        if store.state.menuBarOnly {
+            NSApplication.shared.setActivationPolicy(.accessory)
+            return
+        }
+
         NSApplication.shared.activate(ignoringOtherApps: true)
         DispatchQueue.main.async {
             for window in NSApplication.shared.windows where window.canBecomeMain {

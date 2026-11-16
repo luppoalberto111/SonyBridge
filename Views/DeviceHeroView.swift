@@ -65,7 +65,7 @@ struct DeviceHeroView: View {
             HStack(spacing: 8) {
                 Spacer()
                 Button(action: { store.send(.showAboutChanged(true)) }) {
-                    Image(systemName: "ellipsis")
+                    Image(systemName: "info.circle")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(AppTheme.secondaryText)
                         .frame(width: 26, height: 26)
@@ -83,16 +83,6 @@ struct DeviceHeroView: View {
                 ) {
                     AboutView(model: model.about)
                 }
-                Button(action: { store.send(.disconnectTapped) }) {
-                    Image(systemName: "power")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(AppTheme.secondaryText)
-                        .frame(width: 26, height: 26)
-                        .background(Circle().fill(AppTheme.controlFill))
-                        .contentShape(Circle())
-                }
-                .buttonStyle(.plain)
-                .help("DisconnectedView.disconnect")
             }
 
             ZStack {

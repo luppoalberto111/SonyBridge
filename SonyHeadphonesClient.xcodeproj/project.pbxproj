@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D5000000000000000000001E /* AppActivationClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5000000000000000000001D /* AppActivationClient.swift */; };
 		AA000000000000000000011E /* StatusPanelFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000021E /* StatusPanelFeatureTests.swift */; };
 		AA000000000000000000011D /* StatusPanelSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000021D /* StatusPanelSnapshotTests.swift */; };
 		D5000000000000000000001A /* PanelSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000019 /* PanelSurface.swift */; };
@@ -83,6 +84,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		D5000000000000000000001D /* AppActivationClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppActivationClient.swift"; sourceTree = "<group>"; };
 		AA000000000000000000021E /* StatusPanelFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatusPanelFeatureTests.swift"; sourceTree = "<group>"; };
 		AA000000000000000000021D /* StatusPanelSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatusPanelSnapshotTests.swift"; sourceTree = "<group>"; };
 		D50000000000000000000019 /* PanelSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PanelSurface.swift"; sourceTree = "<group>"; };
@@ -219,6 +221,7 @@
 		A8DC78BB25757BF300447738 = {
 			isa = PBXGroup;
 			children = (
+				D5000000000000000000001D /* AppActivationClient.swift */,
 				D5000000000000000000001B /* Features */,
 				F90000000000000000000001 /* SharedStateKeys.swift */,
 				F7D8BFCA3059538000B46259 /* Models */,
@@ -493,6 +496,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D5000000000000000000001E /* AppActivationClient.swift in Sources */,
 				D5000000000000000000001A /* PanelSurface.swift in Sources */,
 				D50000000000000000000018 /* StatusItemController.swift in Sources */,
 				D50000000000000000000016 /* StatusPanelView.swift in Sources */,
