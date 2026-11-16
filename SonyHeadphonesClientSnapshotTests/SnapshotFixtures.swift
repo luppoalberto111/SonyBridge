@@ -26,12 +26,15 @@ import SwiftUI
     /// references stay deterministic regardless of the host Mac's setting.
     private static var snapshotWindows: [NSWindow] = []
 
-    static func hostingController(_ view: some View) -> NSViewController {
+    static func hostingController(
+        _ view: some View,
+        colorScheme: ColorScheme = .dark
+    ) -> NSViewController {
         let controller = NSHostingController(
             rootView: AnyView(
                 view
-                    .preferredColorScheme(.dark)
-                    .environment(\.colorScheme, .dark)
+                    .preferredColorScheme(colorScheme)
+                    .environment(\.colorScheme, colorScheme)
             )
         )
         let window = FixedScaleWindow(
@@ -46,7 +49,7 @@ import SwiftUI
         // some runners resolve AppKit colors from the window's appearance and
         // render the whole view in light mode. Pin the appearance on the
         // window and hosting view as well so it cannot fall back.
-        let appearance = NSAppearance(named: .darkAqua)
+        let appearance = NSAppearance(named: colorScheme == .dark ? .darkAqua : .aqua)
         window.appearance = appearance
         window.contentView?.appearance = appearance
         controller.view.appearance = appearance

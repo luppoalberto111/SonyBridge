@@ -19,7 +19,25 @@ import Testing
             as: .image(
                 precision: 0.95,
                 perceptualPrecision: 0.95,
-                size: CGSize(width: 380, height: 900)
+                size: CGSize(width: 440, height: 900)
+            )
+        )
+    }
+
+    @Test func fullyFeaturedHeadphonesInLightAppearance() {
+        assertSnapshot(
+            of: SnapshotFixtures.hostingController(
+                ConnectedView(
+                    store: SnapshotFixtures.connectedStore(
+                        headphones: SnapshotFixtures.singleBatteryHeadphones()
+                    )
+                ),
+                colorScheme: .light
+            ),
+            as: .image(
+                precision: 0.95,
+                perceptualPrecision: 0.95,
+                size: CGSize(width: 440, height: 900)
             )
         )
     }
@@ -34,7 +52,7 @@ import Testing
             as: .image(
                 precision: 0.95,
                 perceptualPrecision: 0.95,
-                size: CGSize(width: 380, height: 900)
+                size: CGSize(width: 440, height: 900)
             )
         )
     }

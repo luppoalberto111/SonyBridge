@@ -51,7 +51,7 @@ struct MainScreenView: View {
 
     var body: some View {
         ZStack {
-            Color.bg.ignoresSafeArea()
+            AppTheme.background.ignoresSafeArea()
             switch store.state {
                 case .disconnected:
                     if let store = store.scope(\.disconnected, action: \.disconnected) {
@@ -63,6 +63,6 @@ struct MainScreenView: View {
                     }
             }
         }
-        .frame(minWidth: 360, maxWidth: 560, minHeight: 500, maxHeight: 900)
+        .frame(minWidth: 400, maxWidth: 640, minHeight: 520, maxHeight: 900)
     }
 }

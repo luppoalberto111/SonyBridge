@@ -21,9 +21,9 @@ struct AboutView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(model.deviceName)
-                .font(.system(size: 15, weight: .bold))
-                .foregroundColor(Color(.foreground))
-                .padding(.bottom, 10)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(AppTheme.primaryText)
+                .padding(.bottom, 8)
             aboutRow(
                 "AboutView.row.status",
                 model.connected
@@ -67,23 +67,18 @@ struct AboutView: View {
                 model.protocolVersion
             ) }
             if !model.deviceMac.isEmpty { aboutRow("AboutView.row.bluetooth", model.deviceMac) }
-            Divider().background(Color.cardHi).padding(.vertical, 10)
+            Divider().overlay(AppTheme.separator).padding(.vertical, 8)
             Text("AboutView.disclaimer")
                 .font(.system(size: 10))
-                .foregroundColor(Color.foregroundSecondary.opacity(0.7))
+                .foregroundStyle(AppTheme.tertiaryText)
         }
-        .padding(18)
+        .padding(14)
         .frame(width: 260)
-        .background(Color.card)
+        .cardSurface()
     }
 
     private func aboutRow(_ label: LocalizedStringKey, _ value: String) -> some View {
-        HStack {
-            Text(label).font(.system(size: 12)).foregroundColor(.foregroundSecondary)
-            Spacer()
-            Text(value).font(.system(size: 12, weight: .medium)).foregroundColor(.foreground)
-        }
-        .padding(.vertical, 3)
+        StatRow(label: label, value: value)
     }
 }
 

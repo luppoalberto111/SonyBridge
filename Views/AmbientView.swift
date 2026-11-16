@@ -48,7 +48,7 @@ struct AmbientView: View {
     let store: StoreOf<AmbientReducer>
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: AppSpacing.card) {
             modeCard
             if store.uiState.mode == .ambientSound {
                 levelCard
@@ -57,41 +57,36 @@ struct AmbientView: View {
     }
 
     private var modeCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("AmbientView.modeCard.title")
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundColor(Color(.foreground))
-            HStack(spacing: 0) {
-                ModeButton(
-                    mode: .noiseCanceling,
-                    isSelected: store.uiState.mode == .noiseCanceling
-                ) { store.send(.setMode($0)) }
-                ModeButton(
-                    mode: .ambientSound,
-                    isSelected: store.uiState.mode == .ambientSound
-                ) { store.send(.setMode($0)) }
-                ModeButton(
-                    mode: .off,
-                    isSelected: store.uiState.mode == .off
-                ) { store.send(.setMode($0)) }
+        VStack(alignment: .leading, spacing: 10) {
+            sectionTitle("AmbientView.modeCard.title")
+            Picker(
+                "",
+                selection: Binding(
+                    get: { store.uiState.mode },
+                    set: { store.send(.setMode($0)) }
+                )
+            ) {
+                ForEach(SHCAmbientMode.displayOrder, id: \.self) { mode in
+                    Text(mode.singleLineLabel).tag(mode)
+                }
             }
+            .pickerStyle(.segmented)
+            .labelsHidden()
         }
-        .padding(18)
+        .padding(AppSpacing.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.card))
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .cardSurface()
     }
 
     private var levelCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("AmbientView.levelCard.title")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundColor(Color(.foregroundSecondary))
+                sectionTitle("AmbientView.levelCard.title")
                 Spacer()
                 Text("\(store.uiState.ambientLevel)")
-                    .font(.system(size: 20, weight: .bold, design: .rounded))
-                    .foregroundColor(Color(.highlight))
+                    .font(.system(size: 15, weight: .semibold, design: .rounded))
+                    .foregroundStyle(AppTheme.accent)
+                    .contentTransition(.numericText())
             }
             Slider(
                 value: Binding(
@@ -101,30 +96,17 @@ struct AmbientView: View {
                 in: 1 ... Double(store.uiState.maxAmbientLevel),
                 step: 1
             )
-            .accentColor(Color(.highlight))
+            .tint(AppTheme.accent)
 
-            HStack(spacing: 8) {
-                Toggle(isOn: Binding(
-                    get: { store.uiState.focusOnVoice },
-                    set: { store.send(.setFocusOnVoice($0)) }
-                )) {
-                    Text("AmbientView.levelCard.focusOnVoice")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(Color(.foreground))
-                }
-                .toggleStyle(SwitchToggleStyle(tint: Color(.highlight)))
-                .disabled(store.uiState.focusOnVoiceLoading)
-
-                if store.uiState.focusOnVoiceLoading {
-                    ProgressView()
-                        .controlSize(.mini)
-                }
-            }
+            ToggleRow(
+                title: "AmbientView.levelCard.focusOnVoice",
+                isOn: store.uiState.focusOnVoice,
+                isLoading: store.uiState.focusOnVoiceLoading
+            ) { store.send(.setFocusOnVoice($0)) }
         }
-        .padding(18)
+        .padding(AppSpacing.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.card))
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .cardSurface()
     }
 }
 

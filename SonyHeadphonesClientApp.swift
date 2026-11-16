@@ -60,7 +60,7 @@ import SwiftUI
         }
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)
-        .defaultSize(width: 380, height: 560)
+        .defaultSize(width: 440, height: 640)
         .defaultPosition(.center)
         .commands {
             HeadphonesCommands(

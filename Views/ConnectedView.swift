@@ -401,7 +401,7 @@ struct ConnectedView: View {
 
     var body: some View {
         ScrollView(showsIndicators: false) {
-            VStack(spacing: 16) {
+            VStack(spacing: AppSpacing.card) {
                 DeviceHeroView(store: store.scope(state: \.deviceHero, action: \.deviceHero))
                 AmbientView(store: store.scope(state: \.ambient, action: \.ambient))
                 if store.uiState.supportsEqualizer {
@@ -417,13 +417,12 @@ struct ConnectedView: View {
                     SettingsView(store: store.scope(state: \.settings, action: \.settings))
                 }
                 if let error = store.uiState.errorMessage {
-                    Text(error)
-                        .font(.system(size: 12))
-                        .foregroundColor(.red.opacity(0.9))
+                    ErrorBanner(message: error)
                 }
             }
-            .padding(20)
+            .padding(16)
         }
+        .background(AppTheme.background)
         .task { store.send(.task) }
     }
 }

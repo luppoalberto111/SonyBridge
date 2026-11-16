@@ -111,73 +111,68 @@ struct DisconnectedView: View {
     let store: StoreOf<DisconnectedReducer>
 
     var body: some View {
-        VStack(spacing: 24) {
-            Spacer()
+        VStack(spacing: 18) {
+            Spacer(minLength: 0)
             Image(systemName: "headphones")
-                .font(.system(size: 64, weight: .thin))
-                .foregroundColor(.foregroundSecondary)
+                .font(.system(size: 56, weight: .thin))
+                .foregroundStyle(AppTheme.tertiaryText)
             Text("DisconnectedView.title")
                 .font(.system(size: 15, weight: .medium))
-                .foregroundColor(.foregroundSecondary)
+                .foregroundStyle(AppTheme.secondaryText)
             if let errorMessage = store.uiState.errorMessage {
-                Text(errorMessage)
-                    .font(.system(size: 12))
-                    .foregroundColor(.red.opacity(0.9))
-                    .multilineTextAlignment(.center)
+                ErrorBanner(message: errorMessage)
                     .padding(.horizontal, 32)
             }
             if !store.devices.isEmpty {
                 deviceList
             }
-            Button(action: { store.send(.connectButtonTapped) }) {
-                Text(store.uiState
-                    .connecting ? "DisconnectedView.connecting" : "DisconnectedView.connect")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                    .background(Color.highlight)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            PrimaryButton(
+                title: store.uiState.connecting
+                    ? "DisconnectedView.connecting"
+                    : "DisconnectedView.connect",
+                systemImage: "wave.3.right",
+                isLoading: store.uiState.connecting
+            ) {
+                store.send(.connectButtonTapped)
             }
-            .buttonStyle(PlainButtonStyle())
-            .disabled(store.uiState.connecting)
             .padding(.horizontal, 40)
-            Spacer()
+            Spacer(minLength: 0)
         }
+        .background(AppTheme.background)
     }
 
     private var deviceList: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("DisconnectedView.devicesTitle")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.foregroundSecondary)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(AppTheme.secondaryText)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
             ForEach(store.devices) { device in
                 Button(action: { store.send(.deviceTapped(device)) }) {
                     HStack {
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: 1) {
                             Text(device.name)
-                                .font(.system(size: 14, weight: .medium))
-                                .foregroundColor(.foreground)
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AppTheme.primaryText)
                             Text(device.address)
-                                .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                .foregroundColor(.foregroundSecondary)
+                                .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                .foregroundStyle(AppTheme.tertiaryText)
                         }
                         Spacer()
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundColor(.foregroundSecondary)
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(AppTheme.tertiaryText)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .contentShape(Rectangle())
                 }
-                .buttonStyle(PlainButtonStyle())
+                .buttonStyle(.plain)
                 .disabled(store.uiState.connecting)
             }
         }
-        .background(Color.card)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .cardSurface()
         .padding(.horizontal, 40)
     }
 }

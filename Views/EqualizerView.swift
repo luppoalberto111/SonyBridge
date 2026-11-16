@@ -82,46 +82,48 @@ struct EqualizerView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("EqualizerView.title")
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundColor(.foreground)
+        VStack(alignment: .leading, spacing: 10) {
+            sectionTitle("EqualizerView.title")
             LazyVGrid(
                 columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())],
-                spacing: 10
+                spacing: 6
             ) {
                 ForEach(presets, content: eqChip)
             }
+            .disabled(store.uiState.eqPresetLoading)
+            .opacity(store.uiState.eqPresetLoading ? 0.6 : 1)
+
             if store.uiState.eqPreset == EqPreset.manual.rawValue {
-                Divider().background(Color.cardHi)
-                ForEach(bandRows, id: \.index) { row in
-                    eqBandRow(
-                        row.label,
-                        value: Binding(
-                            get: { Double(store.uiState.eqBands[row.index]) },
-                            set: { store.send(.setBand(row.index, Int($0.rounded()))) }
-                        ),
-                        display: store.uiState.eqBands[row.index],
-                        raw: store.uiState.tenBandEqualizer
-                    )
-                }
-                if !store.uiState.tenBandEqualizer {
-                    eqBandRow(
-                        String(localized: "EqualizerView.clearBass", defaultValue: "Bass"),
-                        value: Binding(
-                            get: { Double(store.uiState.clearBass) },
-                            set: { store.send(.setClearBass(Int($0.rounded()))) }
-                        ),
-                        display: store.uiState.clearBass,
-                        accent: true
-                    )
+                Divider().overlay(AppTheme.separator)
+                VStack(spacing: 6) {
+                    ForEach(bandRows, id: \.index) { row in
+                        eqBandRow(
+                            row.label,
+                            value: Binding(
+                                get: { Double(store.uiState.eqBands[row.index]) },
+                                set: { store.send(.setBand(row.index, Int($0.rounded()))) }
+                            ),
+                            display: store.uiState.eqBands[row.index],
+                            raw: store.uiState.tenBandEqualizer
+                        )
+                    }
+                    if !store.uiState.tenBandEqualizer {
+                        eqBandRow(
+                            String(localized: "EqualizerView.clearBass", defaultValue: "Bass"),
+                            value: Binding(
+                                get: { Double(store.uiState.clearBass) },
+                                set: { store.send(.setClearBass(Int($0.rounded()))) }
+                            ),
+                            display: store.uiState.clearBass,
+                            accent: true
+                        )
+                    }
                 }
             }
         }
-        .padding(18)
+        .padding(AppSpacing.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.card)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .cardSurface()
     }
 
     private func eqBandRow(
@@ -134,30 +136,25 @@ struct EqualizerView: View {
         HStack(spacing: 10) {
             Text(label)
                 .font(.system(size: 11, weight: .medium))
-                .foregroundColor(accent ? Color(.highlight) : Color(.foregroundSecondary))
+                .foregroundStyle(accent ? AppTheme.accent : AppTheme.secondaryText)
                 .frame(width: 34, alignment: .leading)
             Slider(value: value, in: raw ? 0 ... 12 : -10 ... 10, step: 1)
-                .accentColor(Color(.accent))
+                .tint(AppTheme.accent)
             Text(raw ? "\(display)" : "\(display > 0 ? "+" : "")\(display)")
                 .font(.system(size: 11, weight: .semibold, design: .monospaced))
-                .foregroundColor(.foreground)
+                .foregroundStyle(AppTheme.primaryText)
                 .frame(width: 26, alignment: .trailing)
+                .contentTransition(.numericText())
         }
     }
 
     private func eqChip(_ preset: EqPreset) -> some View {
-        let selected = store.uiState.eqPreset == preset.rawValue
-        return Button(action: { store.send(.setEqualizer(preset.rawValue)) }) {
-            Text(preset.name)
-                .font(.system(size: 12, weight: .medium))
-                .foregroundColor(selected ? .white : Color(.foregroundSecondary))
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-                .background(selected ? Color.accent : .cardHi)
-                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+        AppChip(
+            title: preset.name,
+            isSelected: store.uiState.eqPreset == preset.rawValue
+        ) {
+            store.send(.setEqualizer(preset.rawValue))
         }
-        .buttonStyle(PlainButtonStyle())
-        .disabled(store.uiState.eqPresetLoading)
     }
 }
 

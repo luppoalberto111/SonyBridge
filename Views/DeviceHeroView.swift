@@ -61,18 +61,19 @@ struct DeviceHeroView: View {
 
     var body: some View {
         let model = store.uiState.deviceHeroModel
-        VStack(spacing: 12) {
-            HStack(spacing: 10) {
+        VStack(spacing: 10) {
+            HStack(spacing: 8) {
                 Spacer()
                 Button(action: { store.send(.showAboutChanged(true)) }) {
                     Image(systemName: "ellipsis")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundColor(.foregroundSecondary)
-                        .frame(width: 32, height: 32)
-                        .background(Color.card)
-                        .clipShape(Circle())
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(AppTheme.secondaryText)
+                        .frame(width: 26, height: 26)
+                        .background(Circle().fill(AppTheme.controlFill))
+                        .contentShape(Circle())
                 }
-                .buttonStyle(PlainButtonStyle())
+                .buttonStyle(.plain)
+                .help("AboutView.title")
                 .popover(
                     isPresented: Binding(
                         get: { store.showAbout },
@@ -84,13 +85,14 @@ struct DeviceHeroView: View {
                 }
                 Button(action: { store.send(.disconnectTapped) }) {
                     Image(systemName: "power")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundColor(.foregroundSecondary)
-                        .frame(width: 32, height: 32)
-                        .background(Color(.card))
-                        .clipShape(Circle())
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(AppTheme.secondaryText)
+                        .frame(width: 26, height: 26)
+                        .background(Circle().fill(AppTheme.controlFill))
+                        .contentShape(Circle())
                 }
-                .buttonStyle(PlainButtonStyle())
+                .buttonStyle(.plain)
+                .help("DisconnectedView.disconnect")
             }
 
             ZStack {
@@ -98,8 +100,8 @@ struct DeviceHeroView: View {
                     .fill(
                         RadialGradient(
                             gradient: Gradient(colors: [
-                                Color.highlight.opacity(0.22),
-                                Color.highlight.opacity(0.0)
+                                AppTheme.accent.opacity(0.22),
+                                AppTheme.accent.opacity(0.0)
                             ]),
                             center: .center,
                             startRadius: 4,
@@ -109,7 +111,7 @@ struct DeviceHeroView: View {
                     .frame(width: 210, height: 210)
 
                 if let image = model.deviceImage {
-                    // Background-removed product cutout floating on the dark UI.
+                    // Background-removed product cutout floating on the UI.
                     image
                         .resizable()
                         .scaledToFit()
@@ -117,19 +119,19 @@ struct DeviceHeroView: View {
                 } else {
                     Image(systemName: "headphones")
                         .font(.system(size: 92, weight: .thin))
-                        .foregroundColor(.foreground)
+                        .foregroundStyle(AppTheme.primaryText)
                 }
             }
 
             Text(model.deviceName)
-                .font(.system(size: 24, weight: .bold))
-                .foregroundColor(.foreground)
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(AppTheme.primaryText)
 
-            HStack(spacing: 7) {
+            HStack(spacing: 6) {
                 if model.hasDualBattery {
                     Image(systemName: "battery.100")
-                        .font(.system(size: 13))
-                        .foregroundColor(.highlight)
+                        .font(.system(size: 12))
+                        .foregroundStyle(AppTheme.accent)
                     Text(String(
                         format: String(
                             localized: "DeviceHeroView.batteryDual.value",
@@ -138,36 +140,36 @@ struct DeviceHeroView: View {
                         model.batteryLeft.percentFormatted,
                         model.batteryRight.percentFormatted
                     ))
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundColor(.foregroundSecondary)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(AppTheme.secondaryText)
                     if model.batteryLeftCharging || model.batteryRightCharging {
                         Image(systemName: "bolt.fill")
-                            .font(.system(size: 11))
-                            .foregroundColor(Color(.highlight))
+                            .font(.system(size: 10))
+                            .foregroundStyle(AppTheme.accent)
                     }
                 } else if model.batteryLevel >= 0 {
                     model.batteryImage
-                        .font(.system(size: 13))
-                        .foregroundColor(model.batteryLevel <= 20 ? .red
-                            .opacity(0.9) : Color(.highlight))
+                        .font(.system(size: 12))
+                        .foregroundStyle(model.batteryLevel <= 20 ? AppTheme.danger : AppTheme
+                            .accent)
                     Text(model.batteryLevel.percentFormatted)
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundColor(.foregroundSecondary)
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(AppTheme.secondaryText)
                 } else {
-                    Circle().fill(Color(.highlight)).frame(width: 7, height: 7)
+                    Circle().fill(AppTheme.accent).frame(width: 6, height: 6)
                     Text("DeviceHeroView.status.connected")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(.foregroundSecondary)
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(AppTheme.secondaryText)
                 }
                 if !model.codec.isEmpty {
-                    Text("·").foregroundColor(.foregroundSecondary)
+                    Text("·").foregroundStyle(AppTheme.tertiaryText)
                     Text(model.codec)
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.foregroundSecondary)
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(AppTheme.secondaryText)
                 }
             }
         }
-        .padding(.bottom, 4)
+        .padding(.bottom, 2)
     }
 }
 
@@ -191,5 +193,3 @@ private func previewHeadphones() -> SonyHeadphones {
         )
     )
 }
-
-// (preview removed)

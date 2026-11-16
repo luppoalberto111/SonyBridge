@@ -43,7 +43,7 @@ import Testing
             as: .image(
                 precision: 0.95,
                 perceptualPrecision: 0.95,
-                size: CGSize(width: 380, height: 900)
+                size: CGSize(width: 440, height: 900)
             )
         )
     }
