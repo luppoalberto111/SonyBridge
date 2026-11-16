@@ -1,6 +1,6 @@
 # SonyBridge — Status Bar Panel & Native macOS UI Plan
 
-**Status:** phases 0-5 done, phases 6-7 left
+**Status:** phases 0-6 done, phase 7 (docs) partly done
 **Scope:** the macOS menu bar (status item) becomes the primary surface, built as a native
 macOS panel in the Vorssaint design language. The app collapses from two processes into one.
 
@@ -283,7 +283,18 @@ The plan is the map; the work changed a few details along the way.
   write into the repository:
   `xcodebuild test … CODE_SIGN_ENTITLEMENTS=""` (with the references deleted first).
 
-## 10. Definition of done
+## 10. What is left
+
+- **Phase 7 — docs and CI.** The README mentions the panel; a screenshot of the
+  panel and the window in the README would help, and the CI workflow could gain a
+  job that builds the app for the `menuBarOnly` launch item.
+- **The window could still be the deep dive.** It shows the same sections as the
+  panel, but its layout is the old column of cards rather than the panel's
+  sections side by side.
+- **The status item could show more.** It carries the battery level; a second
+  line with the codec or the connection state would be the next step.
+
+## 11. Definition of done
 
 - Clicking the status item opens a native, translucent panel that contains **every** feature
   of the app: connect, noise control, ambient level, focus on voice, equalizer (presets +
