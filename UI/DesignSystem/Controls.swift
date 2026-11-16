@@ -22,7 +22,7 @@ struct AppChip: View {
                 .padding(.vertical, 6)
                 .background(
                     RoundedRectangle(cornerRadius: AppRadius.chip, style: .continuous)
-                        .fill(isSelected ? AppTheme.accent : AppTheme.controlFill)
+                        .fill(isSelected ? AppTheme.accent : Color.primary.opacity(0.06))
                 )
                 .contentShape(Rectangle())
         }
@@ -138,7 +138,7 @@ struct IconButton: View {
                 .frame(width: 26, height: 26)
                 .background(
                     Circle()
-                        .fill(AppTheme.controlFill)
+                        .fill(Color.primary.opacity(0.06))
                 )
                 .contentShape(Circle())
         }

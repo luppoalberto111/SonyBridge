@@ -1,8 +1,19 @@
 import Cocoa
 import ComposableArchitecture
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
+@MainActor final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// The app's single store.
+    ///
+    /// The window and the status panel are two views over this one store, so
+    /// the headset is connected once and both surfaces show the same state.
+    let store = Store(initialState: AppFeature.State()) {
+        AppFeature()
+    }
+
+    private var statusItemController: StatusItemController?
+
     func applicationDidFinishLaunching(_ notification: Notification) {
+        statusItemController = StatusItemController(store: store)
         NSApplication.shared.activate(ignoringOtherApps: true)
         DispatchQueue.main.async {
             for window in NSApplication.shared.windows where window.canBecomeMain {

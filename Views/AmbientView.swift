@@ -45,7 +45,16 @@ import SwiftUI
 // MARK: - AmbientView
 
 struct AmbientView: View {
+    /// How the noise mode is picked.
+    enum ModeControl {
+        /// A segmented control, for the roomier window.
+        case segmented
+        /// A popup button, for the narrow status panel.
+        case menu
+    }
+
     let store: StoreOf<AmbientReducer>
+    var modeControl: ModeControl = .segmented
 
     var body: some View {
         VStack(spacing: AppSpacing.card) {
@@ -59,23 +68,49 @@ struct AmbientView: View {
     private var modeCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             sectionTitle("AmbientView.modeCard.title")
-            Picker(
-                "",
-                selection: Binding(
-                    get: { store.uiState.mode },
-                    set: { store.send(.setMode($0)) }
-                )
-            ) {
-                ForEach(SHCAmbientMode.displayOrder, id: \.self) { mode in
-                    Text(mode.singleLineLabel).tag(mode)
-                }
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
+            modePicker
         }
         .padding(AppSpacing.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardSurface()
+    }
+
+    /// The picker for the noise mode.
+    ///
+    /// The window has room for a segmented control; the status panel does not,
+    /// so it uses a popup button there instead.
+    @ViewBuilder
+    private var modePicker: some View {
+        switch modeControl {
+            case .segmented:
+                Picker(
+                    "",
+                    selection: Binding(
+                        get: { store.uiState.mode },
+                        set: { store.send(.setMode($0)) }
+                    )
+                ) {
+                    ForEach(SHCAmbientMode.displayOrder, id: \.self) { mode in
+                        Text(mode.singleLineLabel).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+            case .menu:
+                Picker(
+                    "",
+                    selection: Binding(
+                        get: { store.uiState.mode },
+                        set: { store.send(.setMode($0)) }
+                    )
+                ) {
+                    ForEach(SHCAmbientMode.displayOrder, id: \.self) { mode in
+                        Text(mode.singleLineLabel).tag(mode)
+                    }
+                }
+                .pickerStyle(.menu)
+                .labelsHidden()
+        }
     }
 
     private var levelCard: some View {

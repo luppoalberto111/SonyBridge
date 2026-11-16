@@ -1,0 +1,65 @@
+import AppKit
+import ComposableArchitecture
+import SwiftUI
+
+// MARK: - StatusItemController
+
+/// The status item in the menu bar and the panel it opens.
+///
+/// The panel is a view over the app's own store, so it always shows the same
+/// state as the window and sends the same commands.
+@MainActor final class StatusItemController: NSObject {
+    private let store: StoreOf<AppFeature>
+    private let statusItem: NSStatusItem
+    private let popover: NSPopover
+
+    init(store: StoreOf<AppFeature>) {
+        self.store = store
+        self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        self.popover = NSPopover()
+        super.init()
+
+        configureStatusItem()
+        configurePopover()
+    }
+
+    private func configureStatusItem() {
+        guard let button = statusItem.button else { return }
+        button.image = NSImage(
+            systemSymbolName: "headphones",
+            accessibilityDescription: String(
+                localized: "StatusItem.title",
+                defaultValue: "SonyBridge"
+            )
+        )
+        button.imagePosition = .imageOnly
+        button.target = self
+        button.action = #selector(togglePanel)
+        button.sendAction(on: [.leftMouseUp, .rightMouseUp])
+    }
+
+    private func configurePopover() {
+        popover.behavior = .transient
+        popover.animates = true
+        let hostingController = NSHostingController(rootView: StatusPanelView(store: store))
+        // The panel follows its content: it grows and shrinks with the section
+        // it shows, the way a native menu bar panel does.
+        hostingController.sizingOptions = [.preferredContentSize]
+        popover.contentViewController = hostingController
+    }
+
+    /// Opens the panel under the status item, or closes it when it is open.
+    @objc func togglePanel() {
+        if popover.isShown {
+            popover.performClose(nil)
+            return
+        }
+        openPanel()
+    }
+
+    /// Opens the panel under the status item.
+    func openPanel() {
+        guard let button = statusItem.button else { return }
+        popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+    }
+}

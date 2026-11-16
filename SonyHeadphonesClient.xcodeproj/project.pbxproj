@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA000000000000000000011E /* StatusPanelFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000021E /* StatusPanelFeatureTests.swift */; };
+		AA000000000000000000011D /* StatusPanelSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000021D /* StatusPanelSnapshotTests.swift */; };
+		D5000000000000000000001A /* PanelSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000019 /* PanelSurface.swift */; };
+		D50000000000000000000018 /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000017 /* StatusItemController.swift */; };
+		D50000000000000000000016 /* StatusPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000015 /* StatusPanelView.swift */; };
+		D50000000000000000000014 /* StatusPanelFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000013 /* StatusPanelFeature.swift */; };
+		D50000000000000000000012 /* PanelTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000011 /* PanelTab.swift */; };
 		D50000000000000000000006 /* SHCAmbientMode+Labels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000005 /* SHCAmbientMode+Labels.swift */; };
 		D50000000000000000000004 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000003 /* Controls.swift */; };
 		D50000000000000000000002 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000001 /* AppTheme.swift */; };
@@ -43,10 +50,6 @@
 		CC0000000000000000000019 /* LaunchAtLoginFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000020 /* LaunchAtLoginFeature.swift */; };
 		DD0000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DD0000000000000000000002 /* Assets.xcassets */; };
 		EE0000000000000000000005 /* SonyBTKit in Frameworks */ = {isa = PBXBuildFile; productRef = EE0000000000000000000003 /* SonyBTKit */; };
-		F72387E1309129B60023FA02 /* MenuBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72387DB309129B50023FA02 /* MenuBarApp.swift */; };
-		F72387E2309129B60023FA02 /* MenuBarFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72387DD309129B50023FA02 /* MenuBarFeature.swift */; };
-		F72387E3309129B60023FA02 /* MenuBarKitAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72387DE309129B50023FA02 /* MenuBarKitAppDelegate.swift */; };
-		F72387E4309129B60023FA02 /* MenuBarApplicationClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72387DC309129B50023FA02 /* MenuBarApplicationClient.swift */; };
 		F76B57F5305815DA00449C1F /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = F76B57F4305815DA00449C1F /* ComposableArchitecture */; };
 		F7EAEFD23053FBB600018001 /* HeadphonesCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7EAEFD13053FBB200018001 /* HeadphonesCommands.swift */; };
 		F7EAEFFA05421900018001 /* HeadphonesUIState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7EAEFF9054218500018001 /* HeadphonesUIState.swift */; };
@@ -64,13 +67,9 @@
 		F7EAEFF405421600018001 /* EqBand.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7EAEFF305421600018001 /* EqBand.swift */; };
 		F7EAEFF605421700018001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F7EAEFF505421700018001 /* Localizable.xcstrings */; };
 		F7EAEFF805421800018001 /* Int+Percent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7EAEFF705421800018001 /* Int+Percent.swift */; };
-		F8000000000000000000000B /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A87B328A259FAA8B00EA6551 /* Cocoa.framework */; };
-		F8000000000000000000000C /* SonyBTKit in Frameworks */ = {isa = PBXBuildFile; productRef = EE0000000000000000000003 /* SonyBTKit */; };
-		F8000000000000000000000D /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = F76B57F4305815DA00449C1F /* ComposableArchitecture */; };
 		F90000000000000000000002 /* SharedStateKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90000000000000000000001 /* SharedStateKeys.swift */; };
 		F90000000000000000000003 /* SharedStateKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90000000000000000000001 /* SharedStateKeys.swift */; };
 		F90000000000000000000004 /* HeadphonesUIState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7EAEFF9054218500018001 /* HeadphonesUIState.swift */; };
-		F9000000000000000000001B /* MenuBarFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9000000000000000000001C /* MenuBarFeatureTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -81,16 +80,16 @@
 			remoteGlobalIDString = A8DC78C325757BF300447738;
 			remoteInfo = SonyHeadphonesClient;
 		};
-		F90000000000000000000015 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A8DC78BC25757BF300447738 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = F80000000000000000000001;
-			remoteInfo = MenuBarKit;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		AA000000000000000000021E /* StatusPanelFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatusPanelFeatureTests.swift"; sourceTree = "<group>"; };
+		AA000000000000000000021D /* StatusPanelSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatusPanelSnapshotTests.swift"; sourceTree = "<group>"; };
+		D50000000000000000000019 /* PanelSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PanelSurface.swift"; sourceTree = "<group>"; };
+		D50000000000000000000017 /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatusItemController.swift"; sourceTree = "<group>"; };
+		D50000000000000000000015 /* StatusPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatusPanelView.swift"; sourceTree = "<group>"; };
+		D50000000000000000000013 /* StatusPanelFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatusPanelFeature.swift"; sourceTree = "<group>"; };
+		D50000000000000000000011 /* PanelTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PanelTab.swift"; sourceTree = "<group>"; };
 		D50000000000000000000005 /* SHCAmbientMode+Labels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SHCAmbientMode+Labels.swift"; sourceTree = "<group>"; };
 		D50000000000000000000003 /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Controls.swift"; sourceTree = "<group>"; };
 		D50000000000000000000001 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppTheme.swift"; sourceTree = "<group>"; };
@@ -126,8 +125,6 @@
 		AA0000000000000000000402 /* SonyHeadphonesClientSnapshotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SonyHeadphonesClientSnapshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB0000000000000000000001 /* RecordSnapshots.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text.json.xctestplan; path = RecordSnapshots.xctestplan; sourceTree = "<group>"; };
 		F90000000000000000000001 /* SharedStateKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStateKeys.swift; sourceTree = "<group>"; };
-		F90000000000000000000010 /* MenuBarKitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MenuBarKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		F9000000000000000000001C /* MenuBarFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarFeatureTests.swift; sourceTree = "<group>"; };
 		CC0000000000000000000005 /* MainScreenFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainScreenFeature.swift; sourceTree = "<group>"; };
 		CC0000000000000000000009 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		CC000000000000000000000F /* SonyHeadphonesClientApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonyHeadphonesClientApp.swift; sourceTree = "<group>"; };
@@ -135,11 +132,6 @@
 		CC0000000000000000000018 /* LaunchAtLoginClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginClient.swift; sourceTree = "<group>"; };
 		CC0000000000000000000020 /* LaunchAtLoginFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginFeature.swift; sourceTree = "<group>"; };
 		DD0000000000000000000002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		F72387DA309129B50023FA02 /* info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = info.plist; sourceTree = "<group>"; };
-		F72387DB309129B50023FA02 /* MenuBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarApp.swift; sourceTree = "<group>"; };
-		F72387DC309129B50023FA02 /* MenuBarApplicationClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarApplicationClient.swift; sourceTree = "<group>"; };
-		F72387DD309129B50023FA02 /* MenuBarFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarFeature.swift; sourceTree = "<group>"; };
-		F72387DE309129B50023FA02 /* MenuBarKitAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarKitAppDelegate.swift; sourceTree = "<group>"; };
 		F7EAEFD13053FBB200018001 /* HeadphonesCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadphonesCommands.swift; sourceTree = "<group>"; };
 		F7EAEFF9054218500018001 /* HeadphonesUIState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadphonesUIState.swift; sourceTree = "<group>"; };
 		F7EAEFDA30541DEF00018001 /* DisconnectedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisconnectedView.swift; sourceTree = "<group>"; };
@@ -156,7 +148,6 @@
 		F7EAEFF305421600018001 /* EqBand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EqBand.swift; sourceTree = "<group>"; };
 		F7EAEFF505421700018001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		F7EAEFF705421800018001 /* Int+Percent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Int+Percent.swift"; sourceTree = "<group>"; };
-		F80000000000000000000005 /* MenuBarKit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MenuBarKit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -185,26 +176,28 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F80000000000000000000007 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				F8000000000000000000000B /* Cocoa.framework in Frameworks */,
-				F8000000000000000000000C /* SonyBTKit in Frameworks */,
-				F8000000000000000000000D /* ComposableArchitecture in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		F90000000000000000000013 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		D5000000000000000000001C /* Panel */ = {
+			isa = PBXGroup;
+			children = (
+				D50000000000000000000011 /* PanelTab.swift */,
+				D50000000000000000000013 /* StatusPanelFeature.swift */,
+				D50000000000000000000015 /* StatusPanelView.swift */,
+				D50000000000000000000017 /* StatusItemController.swift */,
+			);
+			path = Panel;
+			sourceTree = "<group>";
+		};
+		D5000000000000000000001B /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				D5000000000000000000001C /* Panel */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
 		D50000000000000000000007 /* UI */ = {
 			isa = PBXGroup;
 			children = (
@@ -216,6 +209,7 @@
 		D50000000000000000000008 /* DesignSystem */ = {
 			isa = PBXGroup;
 			children = (
+				D50000000000000000000019 /* PanelSurface.swift */,
 				D50000000000000000000001 /* AppTheme.swift */,
 				D50000000000000000000003 /* Controls.swift */,
 			);
@@ -225,7 +219,7 @@
 		A8DC78BB25757BF300447738 = {
 			isa = PBXGroup;
 			children = (
-				F72387DF309129B50023FA02 /* MenuBarKit */,
+				D5000000000000000000001B /* Features */,
 				F90000000000000000000001 /* SharedStateKeys.swift */,
 				F7D8BFCA3059538000B46259 /* Models */,
 				F7EAEFE905420F000018001 /* Extensions */,
@@ -236,8 +230,6 @@
 				A8DC78E62576922D00447738 /* SonyHeadphonesClient.app */,
 				AA0000000000000000000401 /* SonyHeadphonesClientTests.xctest */,
 				AA0000000000000000000402 /* SonyHeadphonesClientSnapshotTests.xctest */,
-				F90000000000000000000010 /* MenuBarKitTests.xctest */,
-				F90000000000000000000011 /* MenuBarKitTests */,
 				CC0000000000000000000009 /* AppDelegate.swift */,
 				CC0000000000000000000012 /* AppFeature.swift */,
 				CC0000000000000000000018 /* LaunchAtLoginClient.swift */,
@@ -265,6 +257,7 @@
 		AA0000000000000000000601 /* SonyHeadphonesClientTests */ = {
 			isa = PBXGroup;
 			children = (
+				AA000000000000000000021E /* StatusPanelFeatureTests.swift */,
 				AA0000000000000000000201 /* DisconnectedReducerTests.swift */,
 				AA0000000000000000000202 /* AmbientReducerTests.swift */,
 				AA0000000000000000000203 /* EqualizerReducerTests.swift */,
@@ -286,6 +279,7 @@
 		AA0000000000000000000602 /* SonyHeadphonesClientSnapshotTests */ = {
 			isa = PBXGroup;
 			children = (
+				AA000000000000000000021D /* StatusPanelSnapshotTests.swift */,
 				AA000000000000000000020B /* SnapshotFixtures.swift */,
 				AA000000000000000000020C /* DisconnectedViewSnapshotTests.swift */,
 				AA000000000000000000020D /* AmbientViewSnapshotTests.swift */,
@@ -297,26 +291,6 @@
 				AA0000000000000000000217 /* DseeViewSnapshotTests.swift */,
 			);
 			path = SonyHeadphonesClientSnapshotTests;
-			sourceTree = "<group>";
-		};
-		F72387DF309129B50023FA02 /* MenuBarKit */ = {
-			isa = PBXGroup;
-			children = (
-				F72387DA309129B50023FA02 /* info.plist */,
-				F72387DB309129B50023FA02 /* MenuBarApp.swift */,
-				F72387DC309129B50023FA02 /* MenuBarApplicationClient.swift */,
-				F72387DD309129B50023FA02 /* MenuBarFeature.swift */,
-				F72387DE309129B50023FA02 /* MenuBarKitAppDelegate.swift */,
-			);
-			path = MenuBarKit;
-			sourceTree = "<group>";
-		};
-		F90000000000000000000011 /* MenuBarKitTests */ = {
-			isa = PBXGroup;
-			children = (
-				F9000000000000000000001C /* MenuBarFeatureTests.swift */,
-			);
-			path = MenuBarKitTests;
 			sourceTree = "<group>";
 		};
 		F7D8BFCA3059538000B46259 /* Models */ = {
@@ -420,49 +394,6 @@
 			productReference = AA0000000000000000000402 /* SonyHeadphonesClientSnapshotTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		F80000000000000000000001 /* MenuBarKit */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = F80000000000000000000002 /* Build configuration list for PBXNativeTarget "MenuBarKit" */;
-			buildPhases = (
-				F80000000000000000000006 /* Sources */,
-				F80000000000000000000007 /* Frameworks */,
-				F80000000000000000000008 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				F80000000000000000000010 /* PBXTargetDependency */,
-				F80000000000000000000011 /* PBXTargetDependency */,
-			);
-			name = MenuBarKit;
-			productName = MenuBarKit;
-			productReference = F80000000000000000000005 /* MenuBarKit.app */;
-			productType = "com.apple.product-type.application";
-			packageProductDependencies = (
-				EE0000000000000000000003 /* SonyBTKit */,
-				F76B57F4305815DA00449C1F /* ComposableArchitecture */,
-			);
-		};
-		F90000000000000000000017 /* MenuBarKitTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = F90000000000000000000018 /* Build configuration list for PBXNativeTarget "MenuBarKitTests" */;
-			buildPhases = (
-				F90000000000000000000012 /* Sources */,
-				F90000000000000000000013 /* Frameworks */,
-				F90000000000000000000014 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				F90000000000000000000016 /* PBXTargetDependency */,
-			);
-			name = MenuBarKitTests;
-			packageProductDependencies = (
-			);
-			productName = MenuBarKitTests;
-			productReference = F90000000000000000000010 /* MenuBarKitTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -503,10 +434,8 @@
 			projectRoot = "";
 			targets = (
 				A8DC78C325757BF300447738 /* SonyHeadphonesClient */,
-				F80000000000000000000001 /* MenuBarKit */,
 				AA0000000000000000000701 /* SonyHeadphonesClientTests */,
 				AA0000000000000000000702 /* SonyHeadphonesClientSnapshotTests */,
-				F90000000000000000000017 /* MenuBarKitTests */,
 			);
 		};
 /* End PBXProject section */
@@ -529,20 +458,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		AA0000000000000000000A02 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		F80000000000000000000008 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		F90000000000000000000014 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -578,6 +493,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D5000000000000000000001A /* PanelSurface.swift in Sources */,
+				D50000000000000000000018 /* StatusItemController.swift in Sources */,
+				D50000000000000000000016 /* StatusPanelView.swift in Sources */,
+				D50000000000000000000014 /* StatusPanelFeature.swift in Sources */,
+				D50000000000000000000012 /* PanelTab.swift in Sources */,
 				F7EAEFD23053FBB600018001 /* HeadphonesCommands.swift in Sources */,
 				F7EAEFFA05421900018001 /* HeadphonesUIState.swift in Sources */,
 				CC000000000000000000000A /* AppDelegate.swift in Sources */,
@@ -610,6 +530,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA000000000000000000011E /* StatusPanelFeatureTests.swift in Sources */,
 				AA0000000000000000000101 /* DisconnectedReducerTests.swift in Sources */,
 				AA0000000000000000000102 /* AmbientReducerTests.swift in Sources */,
 				AA0000000000000000000103 /* EqualizerReducerTests.swift in Sources */,
@@ -631,6 +552,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA000000000000000000011D /* StatusPanelSnapshotTests.swift in Sources */,
 				AA000000000000000000010B /* SnapshotFixtures.swift in Sources */,
 				AA000000000000000000010C /* DisconnectedViewSnapshotTests.swift in Sources */,
 				AA000000000000000000010D /* AmbientViewSnapshotTests.swift in Sources */,
@@ -640,27 +562,6 @@
 				AA0000000000000000000111 /* ConnectedViewSnapshotTests.swift in Sources */,
 				AA0000000000000000000112 /* MainScreenViewSnapshotTests.swift in Sources */,
 				AA0000000000000000000118 /* DseeViewSnapshotTests.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		F80000000000000000000006 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				F72387E1309129B60023FA02 /* MenuBarApp.swift in Sources */,
-				F72387E2309129B60023FA02 /* MenuBarFeature.swift in Sources */,
-				F72387E3309129B60023FA02 /* MenuBarKitAppDelegate.swift in Sources */,
-				F72387E4309129B60023FA02 /* MenuBarApplicationClient.swift in Sources */,
-				F90000000000000000000003 /* SharedStateKeys.swift in Sources */,
-				F90000000000000000000004 /* HeadphonesUIState.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		F90000000000000000000012 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				F9000000000000000000001B /* MenuBarFeatureTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -679,19 +580,6 @@
 		F76B57F13057F99C00449C1F /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			productRef = F76B57F03057F99C00449C1F /* SwiftLintBuildToolPlugin */;
-		};
-		F80000000000000000000010 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			productRef = F76B57F4305815DA00449C1F /* ComposableArchitecture */;
-		};
-		F80000000000000000000011 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			productRef = EE0000000000000000000003 /* SonyBTKit */;
-		};
-		F90000000000000000000016 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = F80000000000000000000001 /* MenuBarKit */;
-			targetProxy = F90000000000000000000015 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -943,77 +831,6 @@
 			};
 			name = Release;
 		};
-		F80000000000000000000003 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Automatic;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
-				ENABLE_TESTABILITY = YES;
-				INFOPLIST_FILE = "$(SRCROOT)/MenuBarKit/info.plist";
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.semvis123.MenuBarKit;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
-				SWIFT_VERSION = 6.0;
-			};
-			name = Debug;
-		};
-		F80000000000000000000004 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Automatic;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
-				ENABLE_TESTABILITY = YES;
-				INFOPLIST_FILE = "$(SRCROOT)/MenuBarKit/info.plist";
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.semvis123.MenuBarKit;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_VERSION = 6.0;
-			};
-			name = Release;
-		};
-		F90000000000000000000019 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/MenuBarKit.app/Contents/MacOS/MenuBarKit";
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
-				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.semvis123.MenuBarKitTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MenuBarKit.app/Contents/MacOS/MenuBarKit";
-			};
-			name = Debug;
-		};
-		F9000000000000000000001A /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/MenuBarKit.app/Contents/MacOS/MenuBarKit";
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
-				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.semvis123.MenuBarKitTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MenuBarKit.app/Contents/MacOS/MenuBarKit";
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1049,24 +866,6 @@
 			buildConfigurations = (
 				AA0000000000000000000B03 /* Debug */,
 				AA0000000000000000000B04 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		F80000000000000000000002 /* Build configuration list for PBXNativeTarget "MenuBarKit" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				F80000000000000000000003 /* Debug */,
-				F80000000000000000000004 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		F90000000000000000000018 /* Build configuration list for PBXNativeTarget "MenuBarKitTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				F90000000000000000000019 /* Debug */,
-				F9000000000000000000001A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

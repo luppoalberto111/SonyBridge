@@ -67,23 +67,85 @@ enum AppSpacing {
     static let row: CGFloat = 10
 }
 
-// MARK: - Card surface
+// MARK: - CardStyle
+
+/// How a card is filled.
+enum CardStyle {
+    /// An opaque card, for the window.
+    case opaque
+    /// A translucent card, for the glass surface of the status panel.
+    case glass
+}
+
+// MARK: - CardStyleKey
+
+private struct CardStyleKey: EnvironmentKey {
+    static let defaultValue: CardStyle = .opaque
+}
+
+extension EnvironmentValues {
+    /// The fill the cards use.
+    var cardStyle: CardStyle {
+        get { self[CardStyleKey.self] }
+        set { self[CardStyleKey.self] = newValue }
+    }
+}
+
+// MARK: - CardSurface
+
+/// Puts the view on a card: a rounded surface with a hairline border.
+///
+/// The card is the app's one container. In the window it uses the system's own
+/// control background, so it lightens and darkens with the appearance; on the
+/// status panel it is translucent, so the glass behind it shows through.
+struct CardSurface: ViewModifier {
+    @Environment(\.cardStyle)
+    private var cardStyle
+    @Environment(\.colorScheme)
+    private var colorScheme
+
+    var cornerRadius: CGFloat
+
+    func body(content: Content) -> some View {
+        content
+            .background(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .fill(fill)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .strokeBorder(border, lineWidth: 0.5)
+            )
+    }
+
+    private var fill: Color {
+        switch cardStyle {
+            case .opaque:
+                AppTheme.card
+            case .glass:
+                glassColor(dark: Color.white.opacity(0.075), light: Color.white.opacity(0.38))
+        }
+    }
+
+    private var border: Color {
+        switch cardStyle {
+            case .opaque:
+                AppTheme.separator
+            case .glass:
+                glassColor(dark: Color.white.opacity(0.11), light: Color.black.opacity(0.09))
+        }
+    }
+
+    /// Picks the color that fits the current appearance.
+    private func glassColor(dark: Color, light: Color) -> Color {
+        colorScheme == .light ? light : dark
+    }
+}
 
 extension View {
-    /// Puts the view on a card: a rounded surface with a hairline border.
-    ///
-    /// The card is the app's one container. It uses the system's own control
-    /// background, so it lightens and darkens with the appearance instead of
-    /// being a fixed color.
+    /// Puts the view on a card.
     func cardSurface(cornerRadius: CGFloat = AppRadius.card) -> some View {
-        background(
-            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .fill(AppTheme.card)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .strokeBorder(AppTheme.separator, lineWidth: 0.5)
-        )
+        modifier(CardSurface(cornerRadius: cornerRadius))
     }
 }
 

@@ -5,9 +5,10 @@ import SwiftUI
 @main struct SonyHeadphonesClientApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self)
     var appDelegate
-    let store = Store(initialState: AppFeature.State()) {
-        AppFeature()
-    }
+
+    /// The app's single store, owned by the delegate so the status item and
+    /// the window share it.
+    private var store: StoreOf<AppFeature> { appDelegate.store }
 
     /// Xcode's preview host launches the app entry point. The one-time
     /// launch-at-login prompt cannot be presented in that host and crashes AppKit.
