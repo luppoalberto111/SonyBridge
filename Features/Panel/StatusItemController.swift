@@ -48,7 +48,7 @@ import SwiftUI
             let state = uiState
             _ = state.connected
             _ = state.batteryLevel
-        } onChange: {
+        } onChange: { [weak self] in
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
                 updateButton()

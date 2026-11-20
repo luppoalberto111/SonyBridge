@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D5000000000000000000002E /* UnsupportedPanelNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5000000000000000000002D /* UnsupportedPanelNotice.swift */; };
+		D5000000000000000000002C /* AppSettingsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5000000000000000000002B /* AppSettingsCard.swift */; };
+		D5000000000000000000002A /* PanelFooterButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000029 /* PanelFooterButton.swift */; };
+		D50000000000000000000028 /* IconTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000027 /* IconTabBar.swift */; };
+		D50000000000000000000026 /* DevicePanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000025 /* DevicePanelView.swift */; };
+		D50000000000000000000024 /* DisconnectedPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000023 /* DisconnectedPanelView.swift */; };
+		D50000000000000000000022 /* ConnectedPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50000000000000000000021 /* ConnectedPanelView.swift */; };
 		D5000000000000000000001E /* AppActivationClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5000000000000000000001D /* AppActivationClient.swift */; };
 		AA000000000000000000011E /* StatusPanelFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000021E /* StatusPanelFeatureTests.swift */; };
 		AA000000000000000000011D /* StatusPanelSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000021D /* StatusPanelSnapshotTests.swift */; };
@@ -84,6 +91,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		D5000000000000000000002D /* UnsupportedPanelNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UnsupportedPanelNotice.swift"; sourceTree = "<group>"; };
+		D5000000000000000000002B /* AppSettingsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppSettingsCard.swift"; sourceTree = "<group>"; };
+		D50000000000000000000029 /* PanelFooterButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PanelFooterButton.swift"; sourceTree = "<group>"; };
+		D50000000000000000000027 /* IconTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IconTabBar.swift"; sourceTree = "<group>"; };
+		D50000000000000000000025 /* DevicePanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DevicePanelView.swift"; sourceTree = "<group>"; };
+		D50000000000000000000023 /* DisconnectedPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DisconnectedPanelView.swift"; sourceTree = "<group>"; };
+		D50000000000000000000021 /* ConnectedPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ConnectedPanelView.swift"; sourceTree = "<group>"; };
 		D5000000000000000000001D /* AppActivationClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppActivationClient.swift"; sourceTree = "<group>"; };
 		AA000000000000000000021E /* StatusPanelFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatusPanelFeatureTests.swift"; sourceTree = "<group>"; };
 		AA000000000000000000021D /* StatusPanelSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatusPanelSnapshotTests.swift"; sourceTree = "<group>"; };
@@ -184,6 +198,13 @@
 		D5000000000000000000001C /* Panel */ = {
 			isa = PBXGroup;
 			children = (
+				D5000000000000000000002D /* UnsupportedPanelNotice.swift */,
+				D5000000000000000000002B /* AppSettingsCard.swift */,
+				D50000000000000000000029 /* PanelFooterButton.swift */,
+				D50000000000000000000027 /* IconTabBar.swift */,
+				D50000000000000000000025 /* DevicePanelView.swift */,
+				D50000000000000000000023 /* DisconnectedPanelView.swift */,
+				D50000000000000000000021 /* ConnectedPanelView.swift */,
 				D50000000000000000000011 /* PanelTab.swift */,
 				D50000000000000000000013 /* StatusPanelFeature.swift */,
 				D50000000000000000000015 /* StatusPanelView.swift */,
@@ -496,6 +517,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D5000000000000000000002E /* UnsupportedPanelNotice.swift in Sources */,
+				D5000000000000000000002C /* AppSettingsCard.swift in Sources */,
+				D5000000000000000000002A /* PanelFooterButton.swift in Sources */,
+				D50000000000000000000028 /* IconTabBar.swift in Sources */,
+				D50000000000000000000026 /* DevicePanelView.swift in Sources */,
+				D50000000000000000000024 /* DisconnectedPanelView.swift in Sources */,
+				D50000000000000000000022 /* ConnectedPanelView.swift in Sources */,
 				D5000000000000000000001E /* AppActivationClient.swift in Sources */,
 				D5000000000000000000001A /* PanelSurface.swift in Sources */,
 				D50000000000000000000018 /* StatusItemController.swift in Sources */,

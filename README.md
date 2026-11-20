@@ -6,6 +6,8 @@
 
 ---
 
+</div>
+
 ## Why
 
 Sony locks headphone settings behind their mobile-only *Sound Connect* app. If you live on a Mac,
@@ -15,6 +17,20 @@ reverse-engineered binary protocol — no phone required.
 The original [SonyHeadphonesClient](https://github.com/Plutoberth/SonyHeadphonesClient) only spoke Sony's
 **first-generation** protocol, so newer headsets (WH-CH720N, XM4/XM5, WF-series, LinkBuds…) just timed
 out on connect. SonyBridge adds full **second-generation ("v2") protocol** support in a native SwiftUI app.
+
+## 🪟 The status bar panel
+
+Everything the app can do is in the panel that opens under the menu bar icon: the noise mode,
+the ambient level, focus on voice, the equalizer, DSEE, the capability-gated settings and the
+device details. The panel is a view over the same state as the window, so the two never disagree.
+
+| The panel | The window |
+|-----------|------------|
+| ![The status bar panel with the noise controls](docs/screenshots/status-panel-sound.png) | ![The window in dark mode](docs/screenshots/window-dark.png) |
+| ![The status bar panel with the device details](docs/screenshots/status-panel.png) | ![The window in light mode](docs/screenshots/window-light.png) |
+
+The panel is Liquid Glass on macOS 26 and later and the regular material before that. The window
+follows the system appearance, the accent color and the accessibility settings, in light and dark.
 
 ## ✨ Features
 
@@ -29,8 +45,9 @@ out on connect. SonyBridge adds full **second-generation ("v2") protocol** suppo
 - 🔄 **Live button sync** — changes made on the headset reflect in the app
 - 🔌 **Auto-connect** to your already-paired Sony headset
 - 🧬 **Dual-protocol** — auto-detects and speaks either protocol generation
-- 🪟 **Menu bar panel** — a native status item panel with every feature in it: noise control, ambient level, focus on voice, equalizer, DSEE, settings and device details
-- 🪟 **Native macOS UI** — system materials, semantic colors that follow the appearance and the accent color, and the controls macOS itself ships with
+- 📊 **Battery in the menu bar** — the status item shows the level next to its symbol
+- 🧩 **Menu bar only mode** — no Dock icon, no window, until you ask for them
+- 🖥️ **Native macOS UI** — system materials, semantic colors, and the controls macOS itself ships with
 
 ## 🎧 Supported headphones
 
@@ -43,6 +60,7 @@ out on connect. SonyBridge adds full **second-generation ("v2") protocol** suppo
 
 > Only the WH-CH720N is fully hardware-verified. Others share the same protocol family, so the basics
 > should work — per-model quirks are untested. Reports and PRs for other devices are very welcome.
+
 ## 🔬 How it works
 
 Sony headphones expose a vendor RFCOMM/SPP service. Commands are framed as:
@@ -60,6 +78,45 @@ SonyBridge tries v1 first, falls back to v2, and remembers which succeeded. The 
 init handshake and per-frame host-ACK the newer devices require, plus battery, EQ and DSEE inquiry commands.
 Protocol byte layouts were cross-referenced against
 [**GadgetBridge**](https://codeberg.org/Freeyourgadget/Gadgetbridge)'s Sony implementation.
+
+## 🛠️ Development
+
+```bash
+# Build and run the app
+xcodebuild -project SonyHeadphonesClient.xcodeproj -scheme SonyHeadphonesClient build
+
+# The unit tests and the snapshot tests
+xcodebuild test -project SonyHeadphonesClient.xcodeproj -scheme SonyHeadphonesClient \
+  -destination 'platform=macOS'
+```
+
+The snapshot tests compare the interface against the reference images in
+`SonyHeadphonesClientSnapshotTests/__Snapshots__`. To re-record them after a change to the UI,
+run the script — it signs the test host without entitlements for the run, because the sandboxed
+app cannot write the reference images into the repository:
+
+```bash
+./scripts/record-snapshots.sh
+```
+
+The protocol layer has its own tests, which run without Xcode:
+
+```bash
+cd SonyBTKit && swift run CoreProtocolTests
+```
+
+### Layout
+
+| Path | What lives there |
+|------|------------------|
+| `Features/Panel/` | The status item, the panel and the sections it shows |
+| `UI/DesignSystem/` | The colors, surfaces and controls the whole app is built from |
+| `Views/` | The window's screens |
+| `Models/` | The domain state the interface renders |
+| `SonyBTKit/` | The protocol, the Bluetooth transport and the Swift client |
+
+The design of the panel is written down in
+[`docs/plans/status-bar-panel.md`](docs/plans/status-bar-panel.md).
 
 ## ⚠️ Disclaimer
 
