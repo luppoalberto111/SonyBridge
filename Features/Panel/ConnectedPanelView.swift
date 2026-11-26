@@ -10,6 +10,9 @@ struct ConnectedPanelView: View {
     let rootStore: StoreOf<AppFeature>
     let onSelectTab: (PanelTab) -> Void
 
+    @Environment(\.isPanelOnly)
+    private var isPanelOnly
+
     var body: some View {
         VStack(spacing: 0) {
             header
@@ -28,11 +31,13 @@ struct ConnectedPanelView: View {
 
     private var footer: some View {
         HStack(spacing: 8) {
-            PanelFooterButton(
-                title: "PanelTab.window.title",
-                systemImage: "macwindow"
-            ) {
-                rootStore.send(.openMainWindowRequested)
+            if !isPanelOnly {
+                PanelFooterButton(
+                    title: "PanelTab.window.title",
+                    systemImage: "macwindow"
+                ) {
+                    rootStore.send(.openMainWindowRequested)
+                }
             }
             Spacer(minLength: 0)
             PanelFooterButton(
@@ -80,10 +85,12 @@ struct ConnectedPanelView: View {
                     case .settings:
                         VStack(spacing: 8) {
                             SettingsView(store: store.scope(state: \.settings, action: \.settings))
-                            AppSettingsCard(
-                                isMenuBarOnly: rootStore.state.menuBarOnly
-                            ) { enabled in
-                                rootStore.send(.menuBarOnlyChanged(enabled))
+                            if !isPanelOnly {
+                                AppSettingsCard(
+                                    isMenuBarOnly: rootStore.state.menuBarOnly
+                                ) { enabled in
+                                    rootStore.send(.menuBarOnlyChanged(enabled))
+                                }
                             }
                         }
                     case .device:

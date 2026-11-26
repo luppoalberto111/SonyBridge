@@ -10,11 +10,13 @@ import SwiftUI
 /// state as the window and sends the same commands.
 @MainActor final class StatusItemController: NSObject {
     private let store: StoreOf<AppFeature>
+    private let isPanelOnly: Bool
     private let statusItem: NSStatusItem
     private let popover: NSPopover
 
-    init(store: StoreOf<AppFeature>) {
+    init(store: StoreOf<AppFeature>, isPanelOnly: Bool = false) {
         self.store = store
+        self.isPanelOnly = isPanelOnly
         self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         self.popover = NSPopover()
         super.init()
@@ -80,7 +82,10 @@ import SwiftUI
     private func configurePopover() {
         popover.behavior = .transient
         popover.animates = true
-        let hostingController = NSHostingController(rootView: StatusPanelView(store: store))
+        let hostingController = NSHostingController(
+            rootView: StatusPanelView(store: store)
+                .environment(\.isPanelOnly, isPanelOnly)
+        )
         // The panel follows its content: it grows and shrinks with the section
         // it shows, the way a native menu bar panel does.
         hostingController.sizingOptions = [.preferredContentSize]

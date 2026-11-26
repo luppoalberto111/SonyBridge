@@ -283,6 +283,17 @@ The plan is the map; the work changed a few details along the way.
   write into the repository:
   `xcodebuild test … CODE_SIGN_ENTITLEMENTS=""` (with the references deleted first).
 
+## 9b. The panel as its own app
+
+The panel is also a standalone target, `Panel` (`PanelApp/`), for people who never want the
+window. It is an `LSUIElement` app: no Dock icon, no window, the status item and the panel are
+the whole interface. It compiles the same domain layer and panel views as the window app, so the
+two cannot drift apart, and it connects to the headset on its own.
+
+The panel knows it is running in the panel app through the `isPanelOnly` environment value, and
+in that mode it leaves out the two things that belong to a window: the *Open Window* footer
+button and the *Menu Bar Only* switch.
+
 ## 10. What is left
 
 Phase 7 is done: the README shows the panel and the window, and points at the

@@ -24,6 +24,16 @@ Everything the app can do is in the panel that opens under the menu bar icon: th
 the ambient level, focus on voice, the equalizer, DSEE, the capability-gated settings and the
 device details. The panel is a view over the same state as the window, so the two never disagree.
 
+There are two apps, and both carry the panel:
+
+| App | What it is |
+|-----|------------|
+| **SonyHeadphonesClient** | The window app: the panel *and* the window with the same sections. |
+| **Panel** | The menu-bar app: the panel and nothing else. It connects to the headset on its own, so the window app does not have to be running. |
+
+A headset has one Bluetooth link, so run one of them at a time — whichever is running owns the
+connection, and the other shows the connection error.
+
 | The panel | The window |
 |-----------|------------|
 | ![The status bar panel with the noise controls](docs/screenshots/status-panel-sound.png) | ![The window in dark mode](docs/screenshots/window-dark.png) |
@@ -82,8 +92,11 @@ Protocol byte layouts were cross-referenced against
 ## 🛠️ Development
 
 ```bash
-# Build and run the app
+# Build and run the window app (window + panel)
 xcodebuild -project SonyHeadphonesClient.xcodeproj -scheme SonyHeadphonesClient build
+
+# Build and run the menu-bar app (panel only)
+xcodebuild -project SonyHeadphonesClient.xcodeproj -scheme Panel build
 
 # The unit tests and the snapshot tests
 xcodebuild test -project SonyHeadphonesClient.xcodeproj -scheme SonyHeadphonesClient \
@@ -110,6 +123,7 @@ cd SonyBTKit && swift run CoreProtocolTests
 | Path | What lives there |
 |------|------------------|
 | `Features/Panel/` | The status item, the panel and the sections it shows |
+| `PanelApp/` | The menu-bar app's entry point (the panel target) |
 | `UI/DesignSystem/` | The colors, surfaces and controls the whole app is built from |
 | `Views/` | The window's screens |
 | `Models/` | The domain state the interface renders |
